@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nemanja Najdanović</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #000000;
+  --card: #111111;
+  --card2: #181818;
+  --border: #222222;
+  --text: #ffffff;
+  --muted: #888888;
+  --muted2: #555555;
+  --accent: #8b8bf5;
+  --green: #22c55e;
+  --mono: 'Space Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+.nav-inner { display: flex; align-items: center; gap: 0.15rem; height: 52px; width: max-content; min-width: 100%; }
+.nav-logo { font-size: 1rem; font-weight: 800; color: var(--text); text-decoration: none; padding: 0.4rem 0.8rem 0.4rem 0; margin-right: 0.4rem; letter-spacing: -0.02em; }
+.nav-btn { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 500; white-space: nowrap; transition: all 0.15s; border: none; background: none; cursor: pointer; }
+.nav-btn:hover { background: var(--card); color: var(--text); }
+.nav-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* LAYOUT */
+main { max-width: 660px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+/* HERO */
+.hero-photos { display: flex; margin-bottom: 1.5rem; }
+.hero-photo { width: 88px; height: 108px; border-radius: 14px; background: var(--card); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; flex-shrink: 0; }
+.hero-photo:first-child { transform: rotate(-4deg); z-index: 1; }
+.hero-photo:last-child { transform: rotate(3deg) translateX(-12px); }
+.hero-greeting { font-size: 1.45rem; font-weight: 400; color: var(--muted); line-height: 1.35; margin-bottom: 0.1rem; }
+.hero-greeting strong { color: var(--text); font-weight: 700; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0; }
+.hero-tag { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 0.28rem 0.75rem; font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+.hero-bio { font-size: 1rem; line-height: 1.7; color: var(--muted); }
+.hero-bio strong { color: var(--text); font-weight: 600; }
+
+/* STAT GRID */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 1.4rem; }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; }
+.stat-label { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.35rem; font-weight: 500; }
+.stat-label svg { width: 13px; height: 13px; color: var(--muted2); }
+.stat-value { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+
+/* SECTION HEADER */
+.section-header { display: flex; align-items: center; gap: 0.55rem; font-size: 1.2rem; font-weight: 700; margin: 2.5rem 0 1.1rem; }
+.section-header svg { width: 18px; height: 18px; color: var(--muted); }
+
+/* PROJECT CARD */
+.project-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 0.9rem; cursor: pointer; transition: border-color 0.2s; user-select: none; }
+.project-card:hover { border-color: var(--muted2); }
+.project-card:active { opacity: 0.9; }
+
+/* iOS icon grid */
+.ios-preview { background: #f2f2f7; padding: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.app-icon-tile { width: 60px; height: 60px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; border: 0.5px solid rgba(0,0,0,0.08); transition: transform 0.15s; flex-shrink: 0; }
+.app-icon-tile:hover { transform: scale(1.06); }
+
+/* Web screenshot grid */
+.web-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #0a0a0a; }
+.web-thumb { aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; }
+
+/* Card meta */
+.project-meta { padding: 0.9rem 1.1rem 1rem; }
+.project-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.15rem; }
+.project-sub { font-size: 0.78rem; color: var(--muted); }
+
+/* DRAWER */
+.drawer { overflow: hidden; max-height: 0; transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1); border-top: 0px solid var(--border); }
+.drawer.open { max-height: 2000px; border-top: 1px solid var(--border); }
+.drawer-inner { padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+/* App rows */
+.app-row { display: flex; align-items: center; gap: 0.85rem; padding: 0.7rem 0.8rem; background: var(--card2); border-radius: 12px; border: 1px solid var(--border); text-decoration: none; color: var(--text); transition: border-color 0.15s; }
+.app-row:hover { border-color: var(--muted2); }
+.row-icon { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
+.row-info { flex: 1; min-width: 0; }
+.row-name { font-size: 0.88rem; font-weight: 600; }
+.row-desc { font-size: 0.72rem; color: var(--muted); margin-top: 0.08rem; }
+.row-chips { display: flex; gap: 0.3rem; margin-top: 0.35rem; flex-wrap: wrap; }
+.chip { font-size: 0.6rem; padding: 0.12rem 0.45rem; background: var(--card); border: 1px solid var(--border); border-radius: 20px; color: var(--muted); }
+.row-arrow { color: var(--muted2); font-size: 0.85rem; flex-shrink: 0; }
+
+/* EXPERIENCE TIMELINE */
+.timeline { display: flex; flex-direction: column; }
+.tl-item { display: flex; gap: 0.9rem; }
+.tl-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.tl-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; position: relative; z-index: 1; }
+.tl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); border: 1.5px solid var(--bg); position: absolute; bottom: 1px; right: 1px; }
+.tl-line { width: 1px; flex: 1; background: var(--border); margin: 3px 0; min-height: 18px; }
+.tl-content { flex: 1; padding-bottom: 1.4rem; }
+.tl-date { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.1rem; font-weight: 500; }
+.tl-company { font-size: 1rem; font-weight: 700; margin-bottom: 0.08rem; }
+.tl-role { font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+.tl-desc { font-size: 0.77rem; color: var(--muted); line-height: 1.65; }
+
+/* SKILLS */
+.skills-cat { font-size: 0.95rem; font-weight: 600; margin: 1.4rem 0 0.65rem; }
+.skill-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.skill-tile { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 0.9rem 0.9rem 0.8rem; }
+.skill-tile-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.45rem; }
+.skill-icon { width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.skill-years { font-size: 0.68rem; color: var(--muted); margin-top: 0.1rem; }
+.skill-name { font-size: 0.88rem; font-weight: 600; }
+
+/* JSON CARD */
+.json-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.json-bar { background: var(--card2); border-bottom: 1px solid var(--border); padding: 0.55rem 0.9rem; display: flex; align-items: center; gap: 0.45rem; }
+.jdot { width: 9px; height: 9px; border-radius: 50%; }
+.jfile { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-left: 0.2rem; }
+.jcopy { margin-left: auto; background: var(--card); border: 1px solid var(--border); border-radius: 5px; color: var(--muted); font-size: 0.68rem; padding: 0.18rem 0.55rem; cursor: pointer; font-family: var(--mono); transition: all 0.15s; }
+.jcopy:hover { color: var(--text); border-color: var(--muted2); }
+.json-body { padding: 1.1rem 1.2rem; font-family: var(--mono); font-size: 0.77rem; line-height: 1.95; }
+.jk { color: #c084fc; } .js { color: #86efac; } .jn { color: #fb923c; } .jb { color: #38bdf8; } .jm { color: var(--muted2); }
+
+/* CONTACT */
+.contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-top: 2.5rem; }
+.contact-card h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.25rem; }
+.contact-email { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+.contact-other { font-size: 0.7rem; color: var(--muted2); }
+.contact-other a { color: var(--muted); text-decoration: none; }
+.contact-other a:hover { color: var(--text); }
+.social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; flex-shrink: 0; }
+.social-btn { width: 46px; height: 46px; background: var(--card2); border: 1px solid var(--border); border-radius: 11px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--text); font-size: 0.95rem; transition: all 0.15s; }
+.social-btn:hover { border-color: var(--muted2); }
+.footer-copy { text-align: center; font-size: 0.72rem; color: var(--muted2); margin-top: 1.4rem; }
+
+/* FADE IN */
+.fade-in { opacity: 0; transform: translateY(10px); animation: fi 0.45s forwards; animation-play-state: paused; }
+@keyframes fi { to { opacity: 1; transform: none; } }
+@media (max-width: 480px) {
+  .contact-card { flex-direction: column; }
+  .social-grid { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">NN</a>
+    <a href="#projects" class="nav-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Projects
+    </a>
+    <a href="#experience" class="nav-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Experience
+    </a>
+    <a href="#skills" class="nav-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Skills
+    </a>
+    <a href="#card" class="nav-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      Card
+    </a>
+    <a href="https://linkedin.com/in/nemanja-najdanovic/" target="_blank" class="nav-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://github.com/NemanjaN2" target="_blank" class="nav-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      GitHub
+    </a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <div class="fade-in" style="animation-delay:0.05s">
+    <div class="hero-photos">
+      <div class="hero-photo">👨‍💻</div>
+      <div class="hero-photo">📊</div>
+    </div>
+    <p class="hero-greeting">Sup! I'm <strong>Nemanja Najdanović</strong> 🇷🇸</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Analytics</span>
+      <span class="hero-tag">AI / LLMs</span>
+      <span class="hero-tag">Building</span>
+      <span class="hero-tag">Supply Chain</span>
+      <span class="hero-tag">Sailing ⛵</span>
+    </div>
+    <p class="hero-bio">
+      I'm a <strong>Supply Chain Analytics Manager</strong> and <strong>indie founder</strong>, building AI products and data tools.<br>
+      I ship my own products and share the journey on social media.
+    </p>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Web Apps
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="stat-value">4</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">iOS Apps
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <div class="stat-value">2</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">NCR Tenure
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <div class="stat-value">10yr</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Analytics Exp.
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="stat-value">5+yr</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="projects">
+    <div class="section-header fade-in" style="animation-delay:0.1s">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Projects
+    </div>
+
+    <!-- iOS -->
+    <div class="project-card fade-in" style="animation-delay:0.15s" onclick="toggle('ios')">
+      <div class="ios-preview">
+        <div class="app-icon-tile" style="background:linear-gradient(145deg,#1a1a2e,#0d0d2e);">🧠</div>
+        <div class="app-icon-tile" style="background:linear-gradient(145deg,#1c1917,#0c0a09);">👶</div>
+        <div class="app-icon-tile" style="background:linear-gradient(145deg,#14290a,#0a1a05);">🔍</div>
+        <div class="app-icon-tile" style="background:linear-gradient(145deg,#1a1205,#0d0a03);">📊</div>
+      </div>
+      <div class="project-meta">
+        <div class="project-name">iOS Apps</div>
+        <div class="project-sub">Native SwiftUI apps — App Store published</div>
+      </div>
+      <div class="drawer" id="drawer-ios">
+        <div class="drawer-inner">
+          <a class="app-row" href="https://sanctumly.space" target="_blank" onclick="event.stopPropagation()">
+            <div class="row-icon" style="background:linear-gradient(145deg,#1a1a2e,#0d0d2e);">🧠</div>
+            <div class="row-info">
+              <div class="row-name">Sanctumly</div>
+              <div class="row-desc">AI wellness companion for Serbian speakers</div>
+              <div class="row-chips"><span class="chip">SwiftUI</span><span class="chip">FastAPI</span><span class="chip">Groq TTS</span></div>
+            </div>
+            <div class="row-arrow">↗</div>
+          </a>
+          <a class="app-row" href="https://tinyanswers.website" target="_blank" onclick="event.stopPropagation()">
+            <div class="row-icon" style="background:linear-gradient(145deg,#1c1917,#0c0a09);">👶</div>
+            <div class="row-info">
+              <div class="row-name">TinyAnswers</div>
+              <div class="row-desc">AI parenting assistant — real answers fast</div>
+              <div class="row-chips"><span class="chip">SwiftUI</span><span class="chip">Gemini</span><span class="chip">Node.js</span></div>
+            </div>
+            <div class="row-arrow">↗</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web -->
+    <div class="project-card fade-in" style="animation-delay:0.2s" onclick="toggle('web')">
+      <div class="web-preview">
+        <div class="web-thumb" style="background:linear-gradient(135deg,#0f0f1a,#1a1a2e);">🧠</div>
+        <div class="web-thumb" style="background:linear-gradient(135deg,#051a10,#0d3320);">⛵</div>
+        <div class="web-thumb" style="background:linear-gradient(135deg,#1a0533,#2d1b69);">👶</div>
+        <div class="web-thumb" style="background:linear-gradient(135deg,#1a1008,#2d2008);">🔎</div>
+      </div>
+      <div class="project-meta">
+        <div class="project-name">Web Apps</div>
+        <div class="project-sub">4 apps live — Railway + Vercel</div>
+      </div>
+      <div class="drawer" id="drawer-web">
+        <div class="drawer-inner">
+          <a class="app-row" href="https://sanctumly.space" target="_blank" onclick="event.stopPropagation()">
+            <div class="row-icon" style="background:linear-gradient(135deg,#0f0f1a,#1a1a2e);">🧠</div>
+            <div class="row-info">
+              <div class="row-name">Sanctumly</div>
+              <div class="row-desc">AI wellness — voice, RAG, 4 personality modes</div>
+              <div class="row-chips"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">Railway</span><span class="chip">Groq</span></div>
+            </div>
+            <div class="row-arrow">↗</div>
+          </a>
+          <a class="app-row" href="https://boatgo.yachts" target="_blank" onclick="event.stopPropagation()">
+            <div class="row-icon" style="background:linear-gradient(135deg,#051a10,#0d3320);">⛵</div>
+            <div class="row-info">
+              <div class="row-name">BoatGo</div>
+              <div class="row-desc">Belgrade boat rental marketplace — Danube & Sava</div>
+              <div class="row-chips"><span class="chip">Node.js</span><span class="chip">SQLite</span><span class="chip">Vercel</span></div>
+            </div>
+            <div class="row-arrow">↗</div>
+          </a>
+          <a class="app-row" href="https://tinyanswers.website" target="_blank" onclick="event.stopPropagation()">
+            <div class="row-icon" style="background:linear-gradient(135deg,#1a0533,#2d1b69);">👶</div>
+            <div class="row-info">
+              <div class="row-name">TinyAnswers</div>
+              <div class="row-desc">AI parenting assistant powered by Gemini</div>
+              <div class="row-chips"><span class="chip">React</span><span class="chip">Gemini</span><span class="chip">Vercel</span></div>
+            </div>
+            <div class="row-arrow">↗</div>
+          </a>
+          <a class="app-row" href="#" onclick="event.stopPropagation()">
+            <div class="row-icon" style="background:linear-gradient(135deg,#1a1008,#2d2008);">🔎</div>
+            <div class="row-info">
+              <div class="row-name">UI Auditor</div>
+              <div class="row-desc">URL → structured design audit via Claude API</div>
+              <div class="row-chips"><span class="chip">React</span><span class="chip">Claude API</span></div>
+            </div>
+            <div class="row-arrow">↗</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:0.5rem;">
+      <a href="#experience" style="font-size:0.78rem; color:var(--muted); text-decoration:none; display:inline-flex; align-items:center; gap:0.35rem;">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14" height="14"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        See Experience ↓
+      </a>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div id="experience">
+    <div class="section-header fade-in">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Experience
+    </div>
+    <div class="timeline fade-in">
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-avatar">🚀<div class="tl-dot"></div></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-date">2024 – Present</div>
+          <div class="tl-company">Indie Founder</div>
+          <div class="tl-role">Solo Founder — Sanctumly, BoatGo, TinyAnswers</div>
+          <div class="tl-desc">Building and shipping AI products, web apps, and iOS apps. Writing about the founder journey on Medium and LinkedIn.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-avatar">📊<div class="tl-dot"></div></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-date">2021 – Present</div>
+          <div class="tl-company">NCR Voyix</div>
+          <div class="tl-role">Manager, Supply Chain Analytics & IT Sourcing</div>
+          <div class="tl-desc">Own analytics strategy and IT sourcing across global field service ops. Built QuickBase intake systems, Python automation, and unified vendor pricing tools supporting C-suite decisions.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-avatar">🏢</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-date">2016 – 2021</div>
+          <div class="tl-company">NCR Corporation</div>
+          <div class="tl-role">Supply Chain Analyst → Senior Analyst</div>
+          <div class="tl-desc">Progressive analytics roles through corporate transformation. Data analysis, vendor coordination, and reporting across global operations.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-avatar">📱</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-date">2013 – 2016</div>
+          <div class="tl-company">Vip Mobile</div>
+          <div class="tl-role">Sales & Help Desk</div>
+          <div class="tl-desc">Customer-facing sales and technical support. Built communication and problem-solving foundations.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="skills">
+    <div class="section-header fade-in">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Skills
+    </div>
+    <div class="fade-in">
+
+      <div class="skills-cat">Data & Analytics</div>
+      <div class="skill-tiles">
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#1a1205;">🐍</div>
+            <span class="skill-years">4–5 years</span>
+          </div>
+          <div class="skill-name">Python</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#0d1a2e;">🗃️</div>
+            <span class="skill-years">5+ years</span>
+          </div>
+          <div class="skill-name">SQL</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#0a1a0d;">📈</div>
+            <span class="skill-years">5+ years</span>
+          </div>
+          <div class="skill-name">Excel / BI</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#1a0d1a;">🤖</div>
+            <span class="skill-years">2–3 years</span>
+          </div>
+          <div class="skill-name">AI / LLMs</div>
+        </div>
+      </div>
+
+      <div class="skills-cat">iOS Development</div>
+      <div class="skill-tiles">
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#1a0d05;">🦅</div>
+            <span class="skill-years">2–3 years</span>
+          </div>
+          <div class="skill-name">Swift / SwiftUI</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#0d1a1a;">🔨</div>
+            <span class="skill-years">2–3 years</span>
+          </div>
+          <div class="skill-name">Xcode</div>
+        </div>
+      </div>
+
+      <div class="skills-cat">Web Development</div>
+      <div class="skill-tiles">
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#0d1a2e;">⚛️</div>
+            <span class="skill-years">3–4 years</span>
+          </div>
+          <div class="skill-name">React</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#0d1a0d;">🟩</div>
+            <span class="skill-years">3–4 years</span>
+          </div>
+          <div class="skill-name">Node.js</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#1a1a05;">📜</div>
+            <span class="skill-years">4–5 years</span>
+          </div>
+          <div class="skill-name">JavaScript</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#0d1a1a;">⚡</div>
+            <span class="skill-years">2–3 years</span>
+          </div>
+          <div class="skill-name">FastAPI</div>
+        </div>
+      </div>
+
+      <div class="skills-cat">Tools & Platforms</div>
+      <div class="skill-tiles">
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#0d0d1a;">🐙</div>
+            <span class="skill-years">4–5 years</span>
+          </div>
+          <div class="skill-name">GitHub</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#0a1a0d;">🚂</div>
+            <span class="skill-years">1–2 years</span>
+          </div>
+          <div class="skill-name">Railway</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#1a1a05;">▲</div>
+            <span class="skill-years">2–3 years</span>
+          </div>
+          <div class="skill-name">Vercel</div>
+        </div>
+        <div class="skill-tile">
+          <div class="skill-tile-top">
+            <div class="skill-icon" style="background:#1a1205;">⚙️</div>
+            <span class="skill-years">2–3 years</span>
+          </div>
+          <div class="skill-name">QuickBase</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JSON CARD -->
+  <div id="card">
+    <div class="section-header fade-in" style="margin-top:2.5rem;">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      Business Card
+    </div>
+    <div class="json-card fade-in">
+      <div class="json-bar">
+        <div class="jdot" style="background:#ff5f57"></div>
+        <div class="jdot" style="background:#febc2e"></div>
+        <div class="jdot" style="background:#28c840"></div>
+        <span class="jfile">nemanja-najdanovic.json</span>
+        <button class="jcopy" onclick="copyJSON()">copy</button>
+      </div>
+      <div class="json-body">
+<span class="jm">{</span><br>
+&nbsp;&nbsp;<span class="jk">"name"</span><span class="jm">:</span> <span class="js">"Nemanja Najdanović"</span><span class="jm">,</span><br>
+&nbsp;&nbsp;<span class="jk">"title"</span><span class="jm">:</span> <span class="js">"Manager, Supply Chain Analytics & IT Sourcing"</span><span class="jm">,</span><br>
+&nbsp;&nbsp;<span class="jk">"company"</span><span class="jm">:</span> <span class="js">"NCR Voyix — Belgrade, Serbia 🇷🇸"</span><span class="jm">,</span><br>
+&nbsp;&nbsp;<span class="jk">"founder"</span><span class="jm">:</span> <span class="js">"Sanctumly (sanctumly.space)"</span><span class="jm">,</span><br>
+&nbsp;&nbsp;<span class="jk">"github"</span><span class="jm">:</span> <span class="js">"github.com/NemanjaN2"</span><span class="jm">,</span><br>
+&nbsp;&nbsp;<span class="jk">"linkedin"</span><span class="jm">:</span> <span class="js">"linkedin.com/in/nemanja-najdanovic"</span><span class="jm">,</span><br>
+&nbsp;&nbsp;<span class="jk">"projects"</span><span class="jm">: [</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js">"sanctumly.space"</span><span class="jm">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js">"boatgo.yachts"</span><span class="jm">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js">"tinyanswers.website"</span><br>
+&nbsp;&nbsp;<span class="jm">],</span><br>
+&nbsp;&nbsp;<span class="jk">"open_to"</span><span class="jm">:</span> <span class="js">"Director / VP Analytics roles"</span><br>
+<span class="jm">}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-card fade-in">
+    <div>
+      <h2>Contact Me</h2>
+      <div class="contact-email">nemanja@sanctumly.space</div>
+      <div class="contact-other">
+        Other Links<br>
+        <a href="https://sanctumly.space" target="_blank">sanctumly.space</a> &nbsp;·&nbsp;
+        <a href="https://boatgo.yachts" target="_blank">boatgo.yachts</a>
+      </div>
+    </div>
+    <div class="social-grid">
+      <a class="social-btn" href="https://linkedin.com/in/nemanja-najdanovic" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a class="social-btn" href="https://github.com/NemanjaN2" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+      <a class="social-btn" href="https://medium.com" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+      </a>
+      <a class="social-btn" href="https://sanctumly.space" target="_blank">🧠</a>
+    </div>
+  </div>
+
+  <p class="footer-copy">© 2026 Nemanja Najdanović — Belgrade, Serbia</p>
+
+</main>
+
+<script>
+function toggle(id) {
+  const d = document.getElementById('drawer-' + id);
+  const open = d.classList.contains('open');
+  document.querySelectorAll('.drawer').forEach(x => x.classList.remove('open'));
+  if (!open) d.classList.add('open');
+}
+
+function copyJSON() {
+  const text = `{
+  "name": "Nemanja Najdanović",
+  "title": "Manager, Supply Chain Analytics & IT Sourcing",
+  "company": "NCR Voyix — Belgrade, Serbia",
+  "founder": "Sanctumly (sanctumly.space)",
+  "github": "github.com/NemanjaN2",
+  "linkedin": "linkedin.com/in/nemanja-najdanovic/",
+  "projects": [
+    "sanctumly.space",
+    "boatgo.yachts",
+    "tinyanswers.website"
+  ],
+  "open_to": "Director / VP Analytics roles"
+}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const b = document.querySelector('.jcopy');
+    b.textContent = 'copied!';
+    setTimeout(() => b.textContent = 'copy', 2000);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animationPlayState = 'running';
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
